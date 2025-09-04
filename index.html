@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="img/flowers.png" type="image/x-icon" />
+  <title>ADMISIÓN</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;1,900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Poppins', cursive;
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      color: azure;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: black;
+      overflow: hidden;
+    }
+
+    /* Canvas de fuegos artificiales */
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+    }
+
+    /* Texto principal */
+    .greetings {
+      font-size: 6rem;
+      font-weight: 900;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .greetings > span {
+      opacity: 1;
+      color: #696565;
+      animation: glow 0.5s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0% {
+        color: #696565;
+        text-shadow: none;
+      }
+      50% {
+        color: #fff;
+        text-shadow: 0 0 12px #fbff00, 0 0 50px #fbff00, 0 0 100px #fbff00;
+      }
+      100% {
+        color: #696565;
+        text-shadow: none;
+      }
+    }
+
+    /* Secuencia de letras */
+    .greetings > span:nth-child(1)  { animation-delay: 0s; }
+    .greetings > span:nth-child(2)  { animation-delay: 0.2s; }
+    .greetings > span:nth-child(3)  { animation-delay: 0.4s; }
+    .greetings > span:nth-child(4)  { animation-delay: 0.6s; }
+    .greetings > span:nth-child(5)  { animation-delay: 0.8s; }
+    .greetings > span:nth-child(6)  { animation-delay: 1s; }
+    .greetings > span:nth-child(7)  { animation-delay: 1.2s; }
+    .greetings > span:nth-child(8)  { animation-delay: 1.4s; }
+    .greetings > span:nth-child(9)  { animation-delay: 1.6s; }
+    .greetings > span:nth-child(10) { animation-delay: 1.8s; }
+    .greetings > span:nth-child(11) { animation-delay: 2s; }
+    .greetings > span:nth-child(12) { animation-delay: 2.2s; }
+    .greetings > span:nth-child(13) { animation-delay: 2.4s; }
+    .greetings > span:nth-child(14) { animation-delay: 2.6s; }
+    .greetings > span:nth-child(15) { animation-delay: 2.8s; }
+    .greetings > span:nth-child(16) { animation-delay: 3s; }
+    .greetings > span:nth-child(17) { animation-delay: 3.2s; }
+    .greetings > span:nth-child(18) { animation-delay: 3.4s; }
+    .greetings > span:nth-child(19) { animation-delay: 3.6s; }
+    .greetings > span:nth-child(20) { animation-delay: 3.8s; }
+    .greetings > span:nth-child(21) { animation-delay: 4s; }
+    .greetings > span:nth-child(22) { animation-delay: 4.2s; }
+    .greetings > span:nth-child(23) { animation-delay: 4.4s; }
+    .greetings > span:nth-child(24) { animation-delay: 4.6s; }
+    .greetings > span:nth-child(25) { animation-delay: 4.8s; }
+    .greetings > span:nth-child(26) { animation-delay: 5s; }
+
+    /* Texto secundario */
+    .description {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #fbff00;
+      z-index: 1;
+    }
+
+    /* Botón */
+    .button button {
+      background-color: yellow;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      cursor: pointer;
+      position: relative;
+      border-radius: 20px;
+      transition: background-color 0.3s ease-in-out;
+      z-index: 1;
+    }
+    .button button a {
+      text-decoration: none;
+      color: inherit;
+    }
+    .button button:hover {
+      background-color: orange;
+      box-shadow: 0 0 10px yellow, 0 0 20px yellow, 0 0 30px yellow;
+    }
+
+    /* Responsive */
+    @media screen and (max-width:574px) {
+      .greetings {
+        display: block;
+        font-size: 3rem;
+        font-weight: 500;
+        text-align: center;
+      }
+      .description {
+        font-size: 1rem;
+      }
+      .button a {
+        font-size: .5rem;
+      }
+    }
+
+    .controls {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: rgba(0, 0, 0, .6);
+      border: 1px solid rgba(148,163,184,.25);
+      padding: 8px 12px;
+      border-radius: 14px;
+      backdrop-filter: blur(6px);
+      font-size: 14px;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      color: #0b1220;
+      background: #e2e8f0;
+      cursor: pointer;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <div class="greetings">
+    <span>D</span><span>O</span><span>N</span><span>D</span><span>E</span>
+    <span>E</span><span>S</span><span>T</span><span>A</span>
+    <span>L</span><span>A</span>
+    <span>G</span><span>E</span><span>N</span><span>T</span><span>E</span>
+    <span>D</span><span>E</span>
+    <span>A</span><span>D</span><span>M</span><span>I</span><span>S</span><span>I</span><span>Ó</span><span>N</span>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="burstBtn">¡Lanzar fuegos ahora!</button>
+    <span>Haz clic en cualquier parte ✨</span>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('fireworks');
+      const ctx = canvas.getContext('2d');
+      let dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      let W, H;
+      const GRAVITY = 0.06;
+      const FRICTION = 0.985;
+      const PARTICLES = new Set();
+      const ROCKETS = new Set();
+
+      function resize() {
+        W = canvas.clientWidth;
+        H = canvas.clientHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      addEventListener('resize', resize);
+
+      class Particle {
+        constructor(x, y, vx, vy, color, life = 90) {
+          this.x = x; this.y = y;
+          this.vx = vx; this.vy = vy;
+          this.life = life;
+          this.alpha = 1;
+          this.color = color;
+          this.size = Math.random() * 1.6 + 0.6;
+          this.trail = [];
+        }
+        step() {
+          this.trail.push([this.x, this.y]);
+          if (this.trail.length > 6) this.trail.shift();
+          this.vx *= FRICTION;
+          this.vy *= FRICTION;
+          this.vy += GRAVITY;
+          this.x += this.vx;
+          this.y += this.vy;
+          this.life--;
+          this.alpha = Math.max(0, this.life / 90);
+          return this.life > 0;
+        }
+        draw() {
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = Math.max(0, this.alpha);
+          ctx.beginPath();
+          for (let i = 0; i < this.trail.length; i++) {
+            const [tx, ty] = this.trail[i];
+            ctx.lineTo(tx, ty);
+          }
+          ctx.strokeStyle = this.color;
+          ctx.lineWidth = this.size * 0.6;
+          if (this.trail.length > 1) ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+      }
+
+      class Rocket {
+        constructor(x, y, targetX, targetY, hue) {
+          this.x = x; this.y = y;
+          const angle = Math.atan2(targetY - y, targetX - x);
+          const speed = 5 + Math.random() * 2.5;
+          this.vx = Math.cos(angle) * speed;
+          this.vy = Math.sin(angle) * speed - 0.8;
+          this.hue = hue;
+          this.exploded = false;
+          this.life = 80 + Math.random() * 30;
+          this.trail = [];
+        }
+        step() {
+          this.trail.push([this.x, this.y]);
+          if (this.trail.length > 12) this.trail.shift();
+          this.vy += GRAVITY * 0.3;
+          this.x += this.vx;
+          this.y += this.vy;
+          this.life--;
+          if (this.vy >= 0 || this.life <= 0) this.explode();
+          return !this.exploded;
+        }
+        explode() {
+          this.exploded = true;
+          const count = 60 + Math.floor(Math.random() * 60);
+          const sat = 70 + Math.random() * 30;
+          const light = 50 + Math.random() * 10;
+          const color = (a) => `hsl(${this.hue}, ${sat}%, ${light}%)`;
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+            const speed = (Math.random() ** 0.35) * 6.5 + 2.2;
+            const vx = Math.cos(angle) * speed;
+            const vy = Math.sin(angle) * speed;
+            PARTICLES.add(new Particle(this.x, this.y, vx, vy, color(i), 80 + Math.random() * 30));
+          }
+        }
+        draw() {
+          ctx.globalCompositeOperation = 'screen';
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          for (let i = 0; i < this.trail.length; i++) {
+            const [tx, ty] = this.trail[i];
+            ctx.lineTo(tx, ty);
+          }
+          ctx.strokeStyle = `hsl(${this.hue}, 80%, 70%)`;
+          ctx.lineWidth = 2;
+          if (this.trail.length > 1) ctx.stroke();
+        }
+      }
+
+      function launch(x = Math.random() * W, y = H * (0.25 + Math.random() * 0.35)) {
+        const hue = Math.floor(Math.random() * 360);
+        const startX = x + (Math.random() * 120 - 60);
+        const startY = H + 10;
+        ROCKETS.add(new Rocket(startX, startY, x, y, hue));
+      }
+
+      let lastTime = 0;
+      function loop(t = 0) {
+        const dt = Math.min(32, t - lastTime);
+        lastTime = t;
+
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 0.2;
+        ctx.fillStyle = 'rgba(0,0,0,0.6)';
+        ctx.fillRect(0, 0, W, H);
+
+        for (const r of [...ROCKETS]) {
+          if (!r.step()) ROCKETS.delete(r);
+          r.draw();
+        }
+        for (const p of [...PARTICLES]) {
+          if (!p.step()) PARTICLES.delete(p);
+          p.draw();
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      let autoTimer;
+      function scheduleAuto() {
+        clearTimeout(autoTimer);
+        autoTimer = setTimeout(() => {
+          const x = Math.random() * W * 0.8 + W * 0.1;
+          const y = H * (0.18 + Math.random() * 0.42);
+          launch(x, y);
+          scheduleAuto();
+        }, 700 + Math.random() * 900);
+      }
+      scheduleAuto();
+
+      addEventListener('pointerdown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        launch(x, y);
+      });
+
+      document.getElementById('burstBtn').addEventListener('click', () => {
+        const x = Math.random() * W * 0.8 + W * 0.1;
+        const y = H * (0.18 + Math.random() * 0.42);
+        launch(x, y);
+      });
+    })();
+  </script>
+</body>
+</html>
